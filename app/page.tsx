@@ -9,18 +9,20 @@ import VideoHero from "@/components/VideoHero";
 import {
   caseStudies,
   faqItems,
+  getServiceByKey,
   services,
   trustSignals,
+  type ServiceKey,
 } from "@/lib/siteContent";
 
 export default function HomePage() {
   const featuredServices = services.slice(0, 4);
   const featuredFaqs = faqItems.slice(0, 4);
-  const mobileCapabilityHighlights = [
-    "Supplier discovery",
-    "Consolidation",
-    "Export logistics",
-    "Private label support",
+  const mobileCapabilities: { key: ServiceKey; label: string }[] = [
+    { key: "sourcing", label: "Sourcing" },
+    { key: "consolidation", label: "Consolidation" },
+    { key: "export-logistics", label: "Export logistics" },
+    { key: "manufacturing", label: "Private label support" },
   ];
   const buyerSegments = [
     "Importers",
@@ -65,15 +67,14 @@ export default function HomePage() {
         mp4Src="/media/hero-wide.mp4"
         webmSrc="/media/hero-wide.webm"
         poster="/media/hero-wide.jpg"
-        headline="Caribbean sourcing and export execution for serious B2B buyers"
-        subhead="Source, consolidate, document, and move Caribbean food programs with tighter operational control."
+        headline="Connecting Caribbean Producers to Global Markets"
       />
 
       <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-10 md:gap-8 md:py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
+        <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-7 sm:gap-6 sm:py-10 md:gap-8 md:py-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">What moves well</p>
-            <h2 className="mt-2 max-w-none text-balance text-2xl font-bold tracking-tight text-slate-900 sm:max-w-3xl sm:text-3xl md:text-4xl">
+            <p className="hidden text-sm font-semibold uppercase tracking-[0.18em] text-teal-700 sm:block">What moves well</p>
+            <h2 className="text-balance text-xl font-bold text-slate-900 sm:mt-2 sm:max-w-3xl sm:text-3xl sm:tracking-tight md:text-4xl">
               <span className="sm:hidden">Product, packaging, and execution in the same conversation</span>
               <span className="hidden sm:inline">
                 Programs that need product, packaging, and execution in the same conversation
@@ -92,7 +93,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 hidden flex-wrap gap-3 sm:flex">
               <TrackedLink
                 href="/request-a-quote"
                 eventName="quote_cta_click"
@@ -132,7 +133,7 @@ export default function HomePage() {
                   src="/logo.png"
                   alt="Lue & Perez official logo"
                   fill
-                  sizes="(max-width: 639px) 100vw, 50vw"
+                  sizes="(max-width: 639px) calc((100vw - 44px) / 2), 50vw"
                   className="object-contain p-2 scale-[1.22] sm:p-4 sm:scale-[1.18]"
                 />
               </div>
@@ -153,23 +154,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-slate-50 py-8 sm:hidden">
-        <div className="mx-auto w-full max-w-6xl px-4">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">Capabilities</p>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {mobileCapabilityHighlights.map((item) => (
-              <div key={item} className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm font-semibold text-slate-900 shadow-sm">
-                {item}
-              </div>
-            ))}
-          </div>
+      <section className="border-b border-slate-200 bg-slate-50 px-4 py-7 sm:hidden">
+        <h2 className="text-xl font-bold text-slate-900">Capabilities</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          {mobileCapabilities.map(({ key, label }) => {
+            const service = getServiceByKey(key);
+            if (!service) return null;
+            const media = capabilityMedia[key];
+
+            return (
+              <TrackedLink
+                key={key}
+                href={service.href}
+                prefetch={false}
+                eventName="service_card_click"
+                eventParams={{ service: key, location: "home" }}
+                className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-900 hover:border-teal-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              >
+                <div className="relative aspect-[16/10] bg-slate-100">
+                  <Image
+                    src={media.src}
+                    alt=""
+                    fill
+                    sizes="calc((100vw - 44px) / 2)"
+                    className={media.imageClassName ?? "object-cover"}
+                    loading="lazy"
+                  />
+                </div>
+                <span className="flex min-h-11 flex-1 items-center px-2.5 py-2 text-sm font-semibold leading-snug">{label}</span>
+              </TrackedLink>
+            );
+          })}
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-white py-8 sm:hidden">
+      <section className="bg-white py-7 sm:hidden">
         <div className="mx-auto w-full max-w-6xl px-4">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-700">Cold chain</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Handling should already look disciplined</h2>
+          <h2 className="text-xl font-bold text-slate-900">Cold-chain handling</h2>
           <div className="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-sm">
             <div className="aspect-[16/10]">
               <LoopingVideo
@@ -378,17 +399,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-14 md:pb-16">
+      <section className="pb-7 sm:pb-14 md:pb-16">
         <div className="mx-auto w-full max-w-6xl px-4">
-          <div className="rounded-3xl border border-slate-200 bg-slate-950 px-5 py-8 text-white shadow-sm sm:px-6 md:px-10 md:py-10">
-            <div className="max-w-3xl">
+          <div className="sm:rounded-3xl sm:border sm:border-slate-200 sm:bg-slate-950 sm:px-6 sm:py-8 sm:text-white sm:shadow-sm md:px-10 md:py-10">
+            <div className="hidden max-w-3xl sm:block">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-300">Next step</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Start a quote request</h2>
               <p className="mt-4 text-sm leading-6 text-white/75 md:text-base">
                 Share the destination market, product scope, estimated volume, and timeline.
               </p>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
               <TrackedLink
                 href="/request-a-quote"
                 eventName="quote_cta_click"

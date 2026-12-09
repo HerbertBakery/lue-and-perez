@@ -7,41 +7,33 @@ type Props = {
   mp4Src: string;
   webmSrc?: string;
   poster?: string;
-  headline?: string;
-  subhead?: string;
+  headline: string;
 };
 
 export default function VideoHero({
   mp4Src,
   webmSrc,
   poster,
-  headline = "Caribbean Export • Cold Chain • Consolidation",
-  subhead = "Multi-supplier pickups, supplier discovery, co-packing & private label—handled.",
+  headline,
 }: Props) {
   return (
     <section className="relative w-full">
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/78 via-slate-950/45 to-slate-950/25 z-10" />
+      <div className="absolute inset-0 z-20 bg-slate-950/55 sm:z-10 sm:bg-transparent sm:bg-gradient-to-r sm:from-slate-950/78 sm:via-slate-950/45 sm:to-slate-950/25" />
       <LoopingVideo
-        className="h-[58svh] min-h-[360px] w-full object-cover sm:min-h-[460px] md:h-[72vh]"
+        className="h-[52svh] min-h-[300px] w-full object-cover sm:h-[58svh] sm:min-h-[460px] md:h-[72vh]"
         poster={poster}
         mp4Src={mp4Src}
         webmSrc={webmSrc}
         priority
       />
 
-      <div className="absolute inset-0 z-20 flex items-center">
+      <div className="absolute inset-0 z-30 flex items-center">
         <div className="mx-auto w-full max-w-6xl px-4">
           <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/75 sm:mb-4 sm:text-sm">
-              Trinidad & Tobago Based
-            </p>
-            <h1 className="text-balance text-2xl font-semibold text-white drop-shadow sm:text-4xl md:text-6xl">
+            <h1 className="text-balance text-3xl font-semibold text-white drop-shadow sm:text-4xl md:text-6xl">
               {headline}
             </h1>
-            <p className="mt-4 hidden max-w-2xl text-sm text-white/90 sm:block sm:text-base md:text-lg">
-              {subhead}
-            </p>
-            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+            <div className="mt-5 flex flex-wrap gap-3 sm:mt-8">
               <Link
                 href="/request-a-quote"
                 className="inline-flex items-center justify-center rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white shadow-sm hover:bg-teal-800"
